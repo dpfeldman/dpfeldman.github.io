@@ -1,0 +1,111 @@
+/* Homepage palette and typography */
+:root {
+  --accent: #443850;
+  --link: #443850;
+  --text: #45434a;
+  --muted: #625d66;
+  --line: #ded7df;
+  /*  --heading-bg: #f5eff5;*/
+  --heading-bg: #c0c5c1;
+  --background: #f4f5f5;
+}
+
+* { box-sizing: border-box; }
+
+body {
+  margin: 0;
+  background: var(--background);
+  color: var(--text);
+  font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+  font-size: 1rem;
+  line-height: 1.6;
+}
+
+#container {
+  width: min(100% - 3rem, 80rem);
+  margin-inline: auto;
+}
+
+/* Name and academic affiliation */
+#header {
+  padding: clamp(2rem, 5vw, 4rem) 0 1.75rem;
+  border-bottom: 2px solid var(--accent);
+  text-align: right;
+}
+
+h1 {
+  margin: 0 0 .45rem;
+  color: var(--accent);
+  font-size: clamp(2.2rem, 5vw, 3.5rem);
+  font-weight: 500;
+  letter-spacing: -.045em;
+  line-height: 1.12;
+}
+
+#header p {
+  margin: 0;
+  color: var(--muted);
+  font-size: clamp(1rem, 2vw, 1.35rem);
+  line-height: 1.5;
+}
+
+/* Two independent columns retain the original section order. */
+#maincontent {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 45%));
+  justify-content: center;
+  gap: clamp(2rem, 6vw, 5rem);
+  padding-block: 2rem;
+}
+
+.column { min-width: 0; }
+
+.link-group { margin-bottom: 1.5rem; }
+.link-group:last-child { margin-bottom: 0; }
+
+.link-group h2 {
+  margin: 0;
+  padding: .45rem .85rem;
+  border-left: 3px solid var(--accent);
+  background: var(--heading-bg);
+  color: var(--accent);
+  font-size: 1.4rem;
+  font-weight: 500;
+  line-height: 1.4;
+}
+
+.link-group ul {
+  margin: 0;
+  padding: .65rem .85rem .8rem 1.9rem;
+  list-style-type: square;
+  overflow-wrap: anywhere;
+}
+
+.link-group li { padding-block: .2rem; }
+.link-group li::marker { color: var(--accent); }
+
+a {
+  color: var(--link);
+  text-decoration: underline;
+  text-decoration-thickness: 1px;
+  text-underline-offset: .18em;
+}
+
+a:hover { color: #402040; text-decoration-thickness: 2px; }
+a:focus-visible { outline: 2px solid var(--accent); outline-offset: 3px; }
+
+#footer {
+  border-top: 1px solid var(--line);
+  padding: 1rem 0 2rem;
+  color: var(--muted);
+  font-size: .85rem;
+  text-align: center;
+}
+
+/* Phones and narrow browser windows */
+@media (max-width: 720px) {
+  #container { width: calc(100% - 2rem); }
+  #header { text-align: left; padding-top: 2rem; }
+  #maincontent { grid-template-columns: 1fr; gap: 1.5rem; padding-block: 1.5rem; }
+  .link-group li { padding-block: .35rem; }
+}
