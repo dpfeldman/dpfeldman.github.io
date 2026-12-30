@@ -19,7 +19,7 @@
 
     /* Title banner and footer */
     --color-header:          #3B544B;
-    --color-header-text:     #FFFFFF;
+    --color-header-text:     #DDE3E4;
     --color-footer:          var(--color-header);
     --color-footer-text:     var(--color-header-text);
 
@@ -29,7 +29,7 @@
     --color-day:             #668F80;
 
     /* Schedule */
-    --color-icon:            #var(--color-text);
+    --color-icon:            var(--color-text);
     --color-homework:        #B52C50;
 
     /* Other details */
